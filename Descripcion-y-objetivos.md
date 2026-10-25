@@ -116,29 +116,35 @@ Es importante señalar que la infraestructura permanece alojada en una sola máq
 
 ## 1.7. Plan de pruebas
 
-Para evaluar la infraestructura tomamos como referencia el archivo [TEST-PLAN.md](https://github.com/tuxtter/distributedsystems/blob/main/resilience-lab/TEST-PLAN.md), particularmente sus primeros cinco apartados.
+Una vez implementada la arquitectura, realizamos diferentes pruebas para comprobar el funcionamiento de sus componentes y evaluar su comportamiento bajo distintas condiciones de operación.
 
-| Apartado | Área de evaluación | Propósito |
-|---|---|---|
-| 1 | Pruebas funcionales | Comprobar la comunicación, disponibilidad y funcionamiento de los componentes. |
-| 2 | Pruebas de rendimiento | Evaluar tiempos de respuesta, solicitudes por segundo y comportamiento bajo carga. |
-| 3 | Alta disponibilidad y failover | Observar cómo responde el sistema cuando determinados servicios dejan de funcionar. |
-| 4 | Ingeniería del caos | Introducir fallas controladas para analizar la resiliencia y los mecanismos de recuperación. |
-| 5 | Monitoreo y observabilidad | Verificar la detección de incidentes y la disponibilidad de registros para analizar lo ocurrido. |
+Para organizar este proceso tomamos como referencia los primeros cinco apartados del archivo [TEST-PLAN.md](https://github.com/tuxtter/distributedsystems/blob/main/resilience-lab/TEST-PLAN.md), relacionados con las pruebas funcionales, el rendimiento, la alta disponibilidad, la ingeniería del caos y la observabilidad.
 
-Durante las pruebas utilizamos herramientas como ApacheBench, JMeter, Pumba, Docker y Nagios.
+| Área de evaluación | Propósito |
+|---|---|
+| Pruebas funcionales | Verificar la comunicación entre las capas y el funcionamiento de los servicios. |
+| Pruebas de rendimiento | Evaluar la capacidad de respuesta del sistema bajo diferentes niveles de carga. |
+| Alta disponibilidad y failover | Comprobar el funcionamiento de los mecanismos de recuperación ante fallos. |
+| Ingeniería del caos | Introducir fallas controladas para analizar el comportamiento de los componentes y su recuperación. |
+| Monitoreo y observabilidad | Supervisar el estado de los servicios y registrar los eventos durante las pruebas. |
 
-También registramos el comportamiento del sistema antes, durante y después de diferentes fallas, considerando la disponibilidad de los servicios, los tiempos de respuesta y la recuperación de los componentes afectados.
+Durante esta etapa utilizamos herramientas como **ApacheBench, JMeter, Pumba y Nagios**, además de los registros y comandos de diagnóstico disponibles en Docker.
 
-## 1.8. Consideraciones del proyecto
+Las pruebas nos permitieron recopilar información sobre los tiempos de respuesta, el procesamiento de solicitudes, el balanceo de carga y el comportamiento de los servicios durante distintos escenarios de falla.
 
-Aunque incorporamos mecanismos de alta disponibilidad y replicación, debemos tener presente que estos no eliminan por completo las posibilidades de fallo.
+Los procedimientos, resultados y evidencias correspondientes se presentan detalladamente en los capítulos dedicados a las pruebas de rendimiento, alta disponibilidad e ingeniería del caos.
 
-Durante las pruebas identificamos situaciones en las que algunos componentes continuaban ejecutándose, pero no respondían correctamente a las solicitudes. Esto nos llevó a revisar las comprobaciones de salud y a modificar ciertas configuraciones, especialmente en la capa de presentación.
+## 1.8. Mejoras y validación de la arquitectura
 
-También observamos que el sistema puede experimentar interrupciones temporales durante una conmutación por error, aun cuando posteriormente consiga restablecer el servicio.
+A lo largo del desarrollo realizamos diferentes ajustes para fortalecer el funcionamiento de la arquitectura original, principalmente en los servicios de datos y en los mecanismos de alta disponibilidad.
 
-Por esta razón, consideramos importante evaluar la infraestructura a partir de los resultados obtenidos y no solamente de la cantidad de contenedores o tecnologías implementadas.
+Entre las mejoras implementadas destacan la configuración de MongoDB Replica Set, la incorporación de Redis Sentinel y la implementación de un punto de acceso redundante para MariaDB Galera mediante HAProxy y Keepalived.
+
+También revisamos el funcionamiento de los balanceadores y sus mecanismos de comprobación de salud. A partir de las pruebas realizadas, identificamos oportunidades de mejora y aplicamos correcciones para fortalecer la respuesta del sistema ante determinadas fallas.
+
+Estas actividades nos permitieron complementar la implementación inicial con una etapa de evaluación y mejora, en la que no solamente verificamos que los servicios estuvieran en ejecución, sino también cómo se comportaban durante las pruebas.
+
+De esta manera, el proyecto integra tanto la configuración de una infraestructura distribuida como la aplicación práctica de conceptos de resiliencia, replicación, balanceo de carga y recuperación ante fallos.
 
 ## 1.9. Organización de la documentación
 
