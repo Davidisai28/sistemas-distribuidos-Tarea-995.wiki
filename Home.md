@@ -51,8 +51,7 @@ La Wiki se organizará en los siguientes capítulos:
 10. **Alta disponibilidad e ingeniería del caos.** Escenarios de falla, experimentos y recuperación.
 11. **Monitoreo y observabilidad.** Nagios, DockGraph y Observatorio 995.
 12. **Problemas encontrados y soluciones.** Diagnósticos, ajustes y pruebas repetidas.
-13. **Evidencias y resultados.** Registros, capturas, tablas y archivos de respaldo.
-14. **Cumplimiento y conclusiones.** Comparación con `ToDo.md`, `TEST-PLAN.md` y los requisitos del profesor.
+13. **Cumplimiento y conclusiones.** Comparación con `ToDo.md`, `TEST-PLAN.md` y los requisitos del profesor.
 
 *Los enlaces a cada capítulo se incorporarán conforme publiquemos las páginas correspondientes.*
 
